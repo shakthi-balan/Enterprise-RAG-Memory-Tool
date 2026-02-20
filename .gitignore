@@ -45,6 +45,11 @@ htmlcov/
 backend/uploads/
 backend/storage/
 
+
+
+
+
+
 # Database
 *.db
 *.sqlite3
