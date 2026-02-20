@@ -1,0 +1,59 @@
+Milestone 3 is complete. 30/30 tests passing. Here's what was built: 
+   
+  Files implemented                                                    
+  Layer: Model                                                       
+  File: models/document.py                                             
+  What it does: Document table with FK to users, status tracking, file 
+    metadata
+  ────────────────────────────────────────
+  Layer: Schema
+  File: schemas/document.py
+  What it does: Response models: DocumentResponse, DetailResponse,
+    ListResponse, StatusResponse
+  ────────────────────────────────────────
+  Layer: Repository
+  File: repositories/document_repository.py
+  What it does: CRUD + pagination + filtering + stats aggregation
+  ────────────────────────────────────────
+  Layer: Service
+  File: services/document_service.py
+  What it does: Upload (validate → save to disk → DB record), list,
+  get,
+     status, delete
+  ────────────────────────────────────────
+  Layer: Endpoints
+  File: api/v1/endpoints/documents.py
+  What it does: 5 routes wired up with auth guards
+  Endpoints ready for Postman
+  Method: POST
+  URL: /api/v1/documents/upload
+  Auth: Admin
+  Purpose: Multipart file upload (multiple files)
+  ────────────────────────────────────────
+  Method: GET
+  URL: /api/v1/documents
+  Auth: User
+  Purpose: List docs (paginated, ?status=&file_type=)
+  ────────────────────────────────────────
+  Method: GET
+  URL: /api/v1/documents/{id}
+  Auth: User
+  Purpose: Document detail + processing status
+  ────────────────────────────────────────
+  Method: GET
+  URL: /api/v1/documents/{id}/status
+  Auth: User
+  Purpose: Processing progress breakdown
+  ────────────────────────────────────────
+  Method: DELETE
+  URL: /api/v1/documents/{id}
+  Auth: Admin
+  Purpose: Delete file + DB record
+  Test coverage (16 new tests)
+
+  - Upload: single file, multiple files, xlsx/pptx, invalid type
+  rejected, admin-only, auth required
+  - List: empty, after upload, pagination, filter by file_type
+  - Get: detail, not found
+  - Status: processing status
+  - Delete: success + verify gone, not found, admin-only enforcement
